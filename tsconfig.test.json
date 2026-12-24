@@ -1,0 +1,15 @@
+{
+  /* 测试专用 tsconfig：编译到 temp/test-build 后用 Node 跑（不引第三方依赖） */
+  "compilerOptions": {
+    "target": "ES2020",
+    "module": "commonjs",
+    "moduleResolution": "node",
+    "strict": true,
+    "skipLibCheck": true,
+    "noEmit": false,
+    "outDir": "temp/test-build",
+    "rootDir": ".",
+    "forceConsistentCasingInFileNames": true
+  },
+  "include": ["assets/scripts/**/*.ts", "tests/**/*.ts"]
+}
