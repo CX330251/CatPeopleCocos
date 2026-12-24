@@ -1,0 +1,226 @@
+{
+  "version": 3,
+  "base": "art/",
+  "icons": {
+    "coin": {
+      "file": "icons/coin.png",
+      "fallback": "coin"
+    },
+    "credit": {
+      "file": "icons/credit.png",
+      "fallback": "credit"
+    },
+    "stamina": {
+      "file": "icons/stamina.png",
+      "fallback": "stamina"
+    },
+    "work": {
+      "file": "icons/work.png",
+      "fallback": "work"
+    },
+    "shop": {
+      "file": "icons/shop.png",
+      "fallback": "shop"
+    },
+    "cattery": {
+      "file": "icons/cattery.png",
+      "fallback": "cattery"
+    },
+    "collection": {
+      "file": "icons/collection.png",
+      "fallback": "collection"
+    },
+    "import": {
+      "file": "icons/import.png",
+      "fallback": "import"
+    },
+    "help": {
+      "file": "icons/help.png",
+      "fallback": "help"
+    },
+    "foodBowl": {
+      "file": "icons/foodBowl.png",
+      "fallback": "foodBowl"
+    },
+    "medicine": {
+      "file": "icons/medicine.png",
+      "fallback": "medicine"
+    },
+    "toyBall": {
+      "file": "icons/toyBall.png",
+      "fallback": "toyBall"
+    },
+    "dress": {
+      "file": "icons/dress.png",
+      "fallback": "dress"
+    },
+    "fish": {
+      "file": "icons/fish.png",
+      "fallback": "fish"
+    },
+    "yarn": {
+      "file": "icons/yarn.png",
+      "fallback": "yarn"
+    },
+    "scratcher": {
+      "file": "icons/scratcher.png",
+      "fallback": "scratcher"
+    },
+    "bed": {
+      "file": "icons/bed.png",
+      "fallback": "bed"
+    },
+    "catOrange": {
+      "file": "icons/catOrange.png",
+      "fallback": "catOrange"
+    },
+    "catBlack": {
+      "file": "icons/catBlack.png",
+      "fallback": "catBlack"
+    },
+    "catCream": {
+      "file": "icons/catCream.png",
+      "fallback": "catCream"
+    },
+    "catGold": {
+      "file": "icons/catGold.png",
+      "fallback": "catGold"
+    }
+  },
+  "cats": {
+    "001": {
+      "name": "小橘",
+      "dir": "cats/001/",
+      "base": "idle.png",
+      "w": 512,
+      "h": 512,
+      "anchor": "bottom",
+      "icon": "catOrange",
+      "expressions": {
+        "idle": "idle.png",
+        "happy": "happy.png",
+        "hungry": "hungry.png",
+        "sick": "sick.png"
+      },
+      "fallback": {
+        "type": "inline",
+        "key": "catOrange"
+      }
+    },
+    "002": {
+      "name": "煤球",
+      "dir": "cats/002/",
+      "base": "idle.png",
+      "w": 512,
+      "h": 512,
+      "anchor": "bottom",
+      "icon": "catBlack",
+      "expressions": {
+        "idle": "idle.png",
+        "happy": "happy.png",
+        "hungry": "hungry.png",
+        "sick": "sick.png"
+      },
+      "fallback": {
+        "type": "inline",
+        "key": "catBlack"
+      }
+    },
+    "003": {
+      "name": "奶盖",
+      "dir": "cats/003/",
+      "base": "idle.png",
+      "w": 512,
+      "h": 512,
+      "anchor": "bottom",
+      "icon": "catCream",
+      "expressions": {
+        "idle": "idle.png",
+        "happy": "happy.png",
+        "hungry": "hungry.png",
+        "sick": "sick.png"
+      },
+      "fallback": {
+        "type": "inline",
+        "key": "catCream"
+      }
+    },
+    "004": {
+      "name": "布丁",
+      "dir": "cats/004/",
+      "base": "idle.png",
+      "w": 512,
+      "h": 512,
+      "anchor": "bottom",
+      "icon": "catGold",
+      "expressions": {
+        "idle": "idle.png",
+        "happy": "happy.png",
+        "hungry": "hungry.png",
+        "sick": "sick.png"
+      },
+      "fallback": {
+        "type": "inline",
+        "key": "catGold"
+      }
+    }
+  },
+  "decor": {
+    "b01": {
+      "file": "backgrounds/home.png",
+      "w": 1024,
+      "h": 1280,
+      "fallback": "bed"
+    },
+    "d01": {
+      "file": "decor/d01.png",
+      "w": 256,
+      "h": 256,
+      "fallback": "scratcher"
+    },
+    "d02": {
+      "file": "decor/d02.png",
+      "w": 256,
+      "h": 256,
+      "fallback": "bed"
+    },
+    "d03": {
+      "file": "decor/d03.png",
+      "w": 256,
+      "h": 256,
+      "fallback": "yarn"
+    },
+    "d04": {
+      "file": "decor/d04.png",
+      "w": 256,
+      "h": 256,
+      "fallback": "toyBall"
+    },
+    "d05": {
+      "file": "decor/d05.png",
+      "w": 256,
+      "h": 256,
+      "fallback": "fish"
+    },
+    "d06": {
+      "file": "decor/d06.png",
+      "w": 256,
+      "h": 256,
+      "fallback": "fish"
+    }
+  },
+  "backgrounds": {
+    "home": {
+      "name": "暖阳小屋",
+      "file": "backgrounds/home.png",
+      "w": 1024,
+      "h": 1280,
+      "fit": "cover",
+      "overlay": 0.16,
+      "fallback": {
+        "type": "css",
+        "key": "home"
+      }
+    }
+  }
+}

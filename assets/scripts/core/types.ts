@@ -210,3 +210,48 @@ export interface StorageLike {
   setItem(key: string, value: string): void;
   removeItem(key: string): void;
 }
+
+/* ------------------------------ 美术清单 manifest.json ------------------------------ */
+
+export interface ManifestIconRow {
+  file: string;
+  fallback?: string;
+}
+
+export interface ManifestCatRow {
+  name: string;
+  dir: string;
+  base: string;
+  w: number;
+  h: number;
+  anchor?: string;
+  icon?: string;
+  expressions: { [expr: string]: string };
+  fallback?: { type?: string; key?: string };
+}
+
+export interface ManifestDecorRow {
+  file: string;
+  w: number;
+  h: number;
+  fallback?: string;
+}
+
+export interface ManifestBackgroundRow {
+  name?: string;
+  file: string;
+  w: number;
+  h: number;
+  fit?: string;
+  overlay?: number;
+  fallback?: { type?: string; key?: string };
+}
+
+export interface ArtManifest {
+  version: number;
+  base: string;
+  icons: { [key: string]: ManifestIconRow };
+  cats: { [catID: string]: ManifestCatRow };
+  decor: { [decorID: string]: ManifestDecorRow };
+  backgrounds: { [key: string]: ManifestBackgroundRow };
+}

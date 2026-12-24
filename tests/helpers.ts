@@ -1,10 +1,10 @@
 /**
- * 测试公共工具：断言计数 + 内存存储。
+ * 测试公共工具：断言计数 + 内存存储 + 状态重置。
  * 与旧 web 版 tests/smoke.js 的 ok/eq 输出口径保持一致（通过 N 项断言，失败 M 项）。
- *
- * 说明：freshState() 依赖阶段 2 Step 4 才创建的 platform/storage.ts、platform/state.ts，
- * 这两个模块就绪后再调用；Step 1 的最小测试只验证断言器与 MemoryStorage。
  */
+import type { StorageLike, ArtManifest } from '../assets/scripts/core/types';
+import { setStorage } from '../assets/scripts/platform/storage';
+import { GameState } from '../assets/scripts/platform/state';
 
 /* ------------------------------ 断言 ------------------------------ */
 
@@ -43,8 +43,6 @@ export function resetAssertions(): void {
 
 /* ------------------------------ 存储 ------------------------------ */
 
-import type { StorageLike, GameState } from '../assets/scripts/core/types';
-
 export type { StorageLike };
 
 /** Node 里没有 localStorage，用它顶替；行为对齐 localStorage（值一律存字符串） */
@@ -70,16 +68,25 @@ export class MemoryStorage implements StorageLike {
 
 /* ------------------------------ 状态重置 ------------------------------ */
 
-declare const require: (id: string) => any;
-
 /**
  * 换一个全新的内存存储并重新读档，返回默认状态。
  * 每组测试开头调用，避免上一组的存档/uid 计数漏到下一组
  * （旧版靠 vm 沙箱天然隔离；ES module 共享实例，必须手动重置）。
  */
 export function freshState(): any {
-  const storage = require('../assets/scripts/platform/storage');
-  const state = require('../assets/scripts/platform/state');
-  storage.setStorage(new MemoryStorage());
-  return state.GameState.load();
+  setStorage(new MemoryStorage());
+  return GameState.load();
+}
+
+/* ------------------------------ 读配置文件 ------------------------------ */
+
+declare const require: (id: string) => any;
+declare const __dirname: string;
+
+/** 读 assets/resources/config/manifest.json（编译产物在 temp/test-build/tests/） */
+export function loadManifest(): ArtManifest {
+  const fs = require('fs');
+  const path = require('path');
+  const p = path.resolve(__dirname, '../../../assets/resources/config/manifest.json');
+  return JSON.parse(fs.readFileSync(p, 'utf8'));
 }
