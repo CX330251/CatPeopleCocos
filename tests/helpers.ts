@@ -43,11 +43,9 @@ export function resetAssertions(): void {
 
 /* ------------------------------ 存储 ------------------------------ */
 
-export interface StorageLike {
-  getItem(key: string): string | null;
-  setItem(key: string, value: string): void;
-  removeItem(key: string): void;
-}
+import type { StorageLike, GameState } from '../assets/scripts/core/types';
+
+export type { StorageLike };
 
 /** Node 里没有 localStorage，用它顶替；行为对齐 localStorage（值一律存字符串） */
 export class MemoryStorage implements StorageLike {
